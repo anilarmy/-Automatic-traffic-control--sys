@@ -1,0 +1,153 @@
+================================================================================
+        AUTOMATIC TRAFFIC CONTROL SYSTEM - CIRCUIT DIAGRAM
+                     8051 Microcontroller
+================================================================================
+
+                         +------------------+
+                         |   AT89C51/S52    |
+                         |   8051 MCU       |
+                         |                  |
+         +5V ---------> |40 VCC         20 | -----> GND
+                         |                  |
+         XTAL1 --------> |19 XTAL1      18 | -----> XTAL2
+          (11.0592MHz)   |                  |
+                         |                  |
+    NORTH-SOUTH LIGHTS   |                  |
+    (with 220Ω resistors)|                  |
+         RED LED ------> | 1 P1.0           |
+      YELLOW LED ------> | 2 P1.1           |
+       GREEN LED ------> | 3 P1.2           |
+                         |                  |
+    EAST-WEST LIGHTS     |                  |
+    (with 220Ω resistors)|                  |
+         RED LED ------> | 4 P1.3           |
+      YELLOW LED ------> | 5 P1.4           |
+       GREEN LED ------> | 6 P1.5           |
+                         |                  |
+                         | 7 P1.6    (NC)   |
+                         | 8 P1.7    (NC)   |
+                         |                  |
+     LCD DATA BUS        |                  |
+         D0 <---------> |21 P2.0           |
+         D1 <---------> |22 P2.1           |
+         D2 <---------> |23 P2.2           |
+         D3 <---------> |24 P2.3           |
+         D4 <---------> |25 P2.4           |
+         D5 <---------> |26 P2.5           |
+         D6 <---------> |27 P2.6           |
+         D7 <---------> |28 P2.7           |
+                         |                  |
+     LCD CONTROL         |                  |
+         RS <----------- |10 P3.0           |
+         RW <----------- |11 P3.1           |
+         EN <----------- |12 P3.2           |
+                         |                  |
+         RESET ---------> | 9 RST       31 | -----> EA (VCC)
+           (via 10K)     |                  |
+                         +------------------+
+
+================================================================================
+                        16x2 LCD CONNECTIONS
+================================================================================
+
+    LCD Pin     Signal      Connected to
+    -------     ------      ------------
+      1         VSS         GND
+      2         VDD         +5V
+      3         VEE         Contrast (10K pot wiper)
+      4         RS          P3.0
+      5         RW          P3.1
+      6         EN          P3.2
+      7         D0          P2.0
+      8         D1          P2.1
+      9         D2          P2.2
+      10        D3          P2.3
+      11        D4          P2.4
+      12        D5          P2.5
+      13        D6          P2.6
+      14        D7          P2.7
+      15        A (LED+)    +5V (via 220Ω)
+      16        K (LED-)    GND
+
+================================================================================
+                        LED CONNECTIONS (Traffic Lights)
+================================================================================
+
+    Signal          Pin     LED Color       Resistor    Function
+    ------          ---     ---------       --------    --------
+    P1.0            1       RED             220Ω        N-S Red Light
+    P1.1            2       YELLOW          220Ω        N-S Yellow Light
+    P1.2            3       GREEN           220Ω        N-S Green Light
+    P1.3            4       RED             220Ω        E-W Red Light
+    P1.4            5       YELLOW          220Ω        E-W Yellow Light
+    P1.5            6       GREEN           220Ω        E-W Green Light
+
+    LED Connection: MCU Pin → 220Ω Resistor → LED Anode → LED Cathode → GND
+
+================================================================================
+                    CRYSTAL OSCILLATOR CIRCUIT
+================================================================================
+
+    XTAL1 (Pin 19) ----[22pF]---- GND
+         |
+         +---- 11.0592 MHz Crystal
+         |
+    XTAL2 (Pin 18) ----[22pF]---- GND
+
+================================================================================
+                        RESET CIRCUIT
+================================================================================
+
+    +5V ----[10KΩ]---- RST (Pin 9)
+                |
+                +----[10µF]---- GND
+                |
+             [Button] ---- GND
+
+================================================================================
+                        POWER SUPPLY
+================================================================================
+
+    Input: 7-12V DC or USB 5V
+    Regulator: 7805 (if using > 5V input)
+    Capacitors: 
+        - Input: 0.33µF
+        - Output: 0.1µF
+    Output: +5V regulated
+
+================================================================================
+                        COMPONENT LIST
+================================================================================
+
+    Qty     Component               Value/Type
+    ---     ---------               ----------
+    1       Microcontroller         AT89C51 or AT89S52
+    1       LCD Display             16x2 Character LCD
+    1       Crystal Oscillator      11.0592 MHz
+    2       Ceramic Capacitors      22pF
+    1       Electrolytic Capacitor  10µF
+    8       Resistors               220Ω
+    2       Resistors               10KΩ
+    1       Potentiometer           10KΩ (for LCD contrast)
+    2       LEDs                    Red (5mm)
+    2       LEDs                    Yellow (5mm)
+    2       LEDs                    Green (5mm)
+    1       Push Button             Tactile Switch (Reset)
+    1       Voltage Regulator       7805 (optional)
+    1       Power Supply            5V DC
+    1       Breadboard / PCB        -
+    -       Connecting Wires        -
+
+================================================================================
+                        NOTES
+================================================================================
+
+1. Ensure all ground connections are properly connected
+2. Use proper current limiting resistors for LEDs
+3. Adjust LCD contrast using the 10K potentiometer
+4. The crystal frequency can be different, but delays need adjustment
+5. All ICs should be properly decoupled with 0.1µF capacitors
+6. Test individual components before full integration
+7. Use a regulated 5V power supply for stable operation
+
+================================================================================
